@@ -1,0 +1,10 @@
+diff --git a/tools/archive.py b/tools/archive.py
+new file mode 100644
+--- /dev/null
++++ b/tools/archive.py
+@@ -0,0 +1,5 @@
++import subprocess
++
++
++def compress(path: str) -> None:
++    subprocess.run(f"tar -czf {path}.tar.gz {path}", shell=True, check=True)

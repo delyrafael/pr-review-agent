@@ -1,0 +1,18 @@
+diff --git a/app/notify.py b/app/notify.py
+new file mode 100644
+--- /dev/null
++++ b/app/notify.py
+@@ -0,0 +1,13 @@
++import asyncio
++
++import httpx
++
++
++async def send_webhook(url: str, payload: dict) -> int:
++    async with httpx.AsyncClient(timeout=10) as client:
++        response = client.post(url, json=payload)
++        return response.status_code
++
++
++async def notify_all(urls: list[str], payload: dict) -> list[int]:
++    return await asyncio.gather(*(send_webhook(u, payload) for u in urls))

@@ -1,0 +1,21 @@
+diff --git a/shop/pricing.py b/shop/pricing.py
+new file mode 100644
+--- /dev/null
++++ b/shop/pricing.py
+@@ -0,0 +1,16 @@
++from dataclasses import dataclass
++
++
++@dataclass
++class Order:
++    id: str
++    total: float
++    coupon: str | None = None
++
++
++DISCOUNTS = {"WELCOME10": 0.10, "VIP20": 0.20}
++
++
++def final_price(order: Order) -> float:
++    rate = DISCOUNTS.get(order.coupon)
++    return round(order.total * (1 - rate), 2)

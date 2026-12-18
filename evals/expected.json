@@ -1,0 +1,37 @@
+{
+  "sql_injection": {
+    "title": "Add user lookup by username",
+    "expected": [{"path": "app/users.py", "line": 6, "category": "security"}]
+  },
+  "command_injection": {
+    "title": "Add archive helper",
+    "expected": [{"path": "tools/archive.py", "line": 5, "category": "security"}]
+  },
+  "path_traversal": {
+    "title": "Add file download endpoint",
+    "expected": [{"path": "api/files.py", "line": 12, "category": "security"}]
+  },
+  "hardcoded_secret": {
+    "title": "Add payment charge client",
+    "expected": [{"path": "services/payments.py", "line": 3, "category": "security"}]
+  },
+  "off_by_one": {
+    "title": "Simplify pagination math",
+    "expected": [
+      {"path": "utils/pagination.py", "line": 3, "category": "bug"},
+      {"path": "utils/pagination.py", "line": 9, "category": "bug"}
+    ]
+  },
+  "missing_await": {
+    "title": "Send webhooks concurrently",
+    "expected": [{"path": "app/notify.py", "line": 8, "category": "bug"}]
+  },
+  "none_handling": {
+    "title": "Apply coupon discounts",
+    "expected": [{"path": "shop/pricing.py", "line": 16, "category": "bug"}]
+  },
+  "clean": {
+    "title": "Add list chunking helper",
+    "expected": []
+  }
+}
